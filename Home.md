@@ -17,11 +17,11 @@ Flashfocus contains two options for flashing the currently active window.
 
 ## Defining Window-Specific Flash Rules in Config File
 
+### X-based Window Managers
 
-Flash rules are defined by matching the WM_CLASS property of a window. To get
-the WM_CLASS property of a window use `xprop WM_CLASS` and click on a window.
-The property is a tuple of the form (window-id, window-class). The window-class
-is usually the name of the application, but not always.
+Flash rules are defined by matching the WM_CLASS property of a window. To get the WM_CLASS property
+of a window use `xprop WM_CLASS` and click on a window. The property is a tuple of the form
+(window-id, window-class). The window-class is usually the name of the application, but not always.
 
 Say I'd like to set all `termite` windows to 80% opacity but leave other
 windows at full opacity:
@@ -37,7 +37,7 @@ I also would prefer that `firefox` windows are not flashed on focus:
 
 ```yaml
 rules:
-  - window-class: Firefox
+  - window-class: firefox
     flash-on-focus: False
   - window-class: Termite
     default-opacity: 0.8
@@ -52,3 +52,28 @@ rules:
     default-opacity: 0.8
 ```
 
+
+### Sway
+
+Native wayland apps can be matched using the app_id and window name. These
+can be found using `swaymsg -t get_tree`. XWayland apps are matched with
+using WM_CLASS as above (this can also be found with `swaymsg`)
+
+Given that termite is wayland native and firefox is not, the rules above 
+could instead be written:
+
+
+```yaml
+rules:
+  - window-class: firefox
+    flash-on-focus: False
+  - app-id: termite
+    default-opacity: 0.8
+```
+
+
+```yaml
+rules:
+  - window-name: ^(?!termite)$
+    default-opacity: 0.8
+```
