@@ -77,3 +77,49 @@ rules:
   - window-name: ^(?!termite)$
     default-opacity: 0.8
 ```
+
+## Systemd config
+
+Instructions for setting up flashfocus to run as a systemd service.
+
+First make sure that `/usr/lib/systemd/user/flashfocus.service` exists. If not you'll need to manually create the file. See https://github.com/fennerm/flashfocus/blob/master/flashfocus.service
+
+### Sway
+
+1. Place the following systemd unit file in `~/.config/systemd/user/sway-session.target`:
+```
+[Unit]
+Description=sway compositor session
+Documentation=man:systemd.special(7)
+BindsTo=graphical-session.target
+Wants=graphical-session-pre.target
+After=graphical-session-pre.target
+```
+
+2. Add `exec "systemctl --user import-environment; systemctl --user start sway-session.target"` to the bottom of your sway config file.
+
+3. `systemctl --systemctl --user enable --now flashfocus`
+
+4. Flashfocus should start up automatically next time you log in.
+
+For more detailed instructions see https://github.com/swaywm/sway/wiki/Systemd-integration
+
+### X-based window managers
+
+1. Place the following systemd unit file in `~/.config/systemd/user/xsession.target`:
+```
+[Unit]
+Description=X session
+Documentation=man:systemd.special(7)
+BindsTo=graphical-session.target
+Wants=graphical-session-pre.target
+After=graphical-session-pre.target
+```
+
+2. Add `systemctl --user import-environment; systemctl --user start xsession.target` to `~/.xinitrc`. Might need to tweak this step depending on your setup and it might not be necessary at all if you use a login manager.
+    
+3. `systemctl --systemctl --user enable --now flashfocus`
+
+4. Flashfocus should start up automatically next time you log in.
+
+For more detailed instructions see https://goral.net.pl/post/systemd-x-sessions/
