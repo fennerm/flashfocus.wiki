@@ -123,3 +123,25 @@ After=graphical-session-pre.target
 4. Flashfocus should start up automatically next time you log in.
 
 For more detailed instructions see https://goral.net.pl/post/systemd-x-sessions/
+
+
+## Alternatives to flashfocus
+* [glimmer](https://github.com/moustacheful/glimmer) - Similar idea to flashfocus but using window borders rather than opacity.
+
+* If you use sway and you want something simple, this script replicates the core functionality of flashfocus.
+```bash
+#!/bin/bash
+
+for OP in 0.905 0.82 0.745 0.68 0.625 0.58 0.545 0.52 0.505 0.5 0.505 0.52 0.545 0.58 0.625 0.68 0.745 0.82 0.905 1
+do
+        swaymsg opacity $OP
+        sleep .005
+done
+```
+Then you'd need to add something like this to your sway config:
+```
+bindsym $mod+$left exec swaymsg focus left && path-to-script
+bindsym $mod+$right exec swaymsg focus right && path-to-script
+bindsym $mod+$down exec swaymsg focus down && path-to-script
+bindsym $mod+$up exec swaymsg focus up && path-to-script
+```
