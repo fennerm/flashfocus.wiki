@@ -126,6 +126,8 @@ For more detailed instructions see https://goral.net.pl/post/systemd-x-sessions/
 
 
 ## Alternatives to flashfocus
+* [hyprfocus](https://github.com/VortexCoyote/hyprfocus) - Focus animations for Hyprland
+
 * [glimmer](https://github.com/moustacheful/glimmer) - Similar idea to flashfocus but using window borders rather than opacity.
 
 * If you use sway and you want something simple, this script replicates the core functionality of flashfocus.
